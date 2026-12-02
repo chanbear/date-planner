@@ -5,7 +5,7 @@ const data = JSON.parse(fs.readFileSync('places.json', 'utf8'));
 const photos = fs.existsSync('photos.json') ? JSON.parse(fs.readFileSync('photos.json', 'utf8')) : {};
 for (const p of data.places) if (photos[p.id]) p.photo = photos[p.id];
 data.courses = JSON.parse(fs.readFileSync('courses.json', 'utf8')).courses;
-for (const c of data.courses) for (const s of c.stops) if (!data.places.some(p => p.id === s.id)) throw new Error('코스의 없는 장소: ' + s.id);
+for (const c of data.courses) for (const s of c.stops) if (s.type !== 'meal' && !data.places.some(p => p.id === s.id)) throw new Error('코스의 없는 장소: ' + s.id);
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const out = src.replace('__PLACES__', () => json);
 fs.writeFileSync('index.html', out);

@@ -45,6 +45,16 @@ textarea{resize:vertical;min-height:64px}
 .ph{margin:-14px -14px 4px;border-radius:14px 14px 0 0;overflow:hidden;background:var(--soft)}
 .ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;height:auto}
 .ph figcaption{font-size:11px;color:var(--muted);padding:4px 14px;overflow-wrap:anywhere}
+.stack{display:flex;flex-direction:column;gap:14px}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.stop{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.stop:first-child{border-top:0;padding-top:0}
+.time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.stop.meal{color:var(--muted)}
+.stop.meal strong{font-weight:500}
+.prep{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.prep ul,.budget ul{margin:6px 0 0;padding-left:18px}
+.budget{font-size:14px}
 .steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .when{font-size:12px;color:var(--accent);font-weight:700}
 .card h3{font:400 18px/1.35 var(--display);margin:0;overflow-wrap:anywhere}
@@ -132,7 +142,7 @@ function h(tag,props,...kids){const e=document.createElement(tag);
   for(const [k,v] of Object.entries(props||{})){
     if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
     else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v);}
-  for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}
+  for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}
   return e;}
 const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
 const won=n=>n.toLocaleString('ko-KR')+'원';
@@ -149,20 +159,34 @@ function recommended(){
     .filter(x=>!S.purposes.size||x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.p);}
 
 /* ---------- courses ---------- */
+function stopRow(s){
+  if(s.type==='meal')return h('li',{class:'stop meal'},h('div',{class:'time'},s.time),
+    h('div',null,h('strong',null,s.name),s.note&&h('div',{class:'meta'},s.note),
+      h('a',{href:'https://map.kakao.com/link/search/'+encodeURIComponent(s.mapQuery||s.name),target:'_blank',rel:'noopener'},'카카오맵에서 찾기')));
+  const p=byId(s.id);if(!p)return null;
+  return h('li',{class:'stop'},h('div',{class:'time'},s.time),
+    h('div',{style:'min-width:0'},h('strong',null,p.name),
+      h('div',{class:'badges',style:'margin:4px 0'},status(p)==='future'&&badge([p.from.slice(5).replace('-','/')+'부터','warn']),badge(BOOK[p.booking]||BOOK.unknown),h('span',{class:'badge'},costText(p)),p.durationH&&h('span',{class:'badge'},'약 '+p.durationH+'시간')),
+      s.note&&h('div',{class:'meta'},s.note),
+      h('details',null,h('summary',null,'자세히 보기'),detailRows(p))));}
 function renderCourses(){
   const el=document.getElementById('courses');
-  el.replaceChildren(h('div',{class:'grid'},COURSES.map(c=>{
-    const ps=c.stops.map(s=>({s,p:byId(s.id)})).filter(x=>x.p);
+  el.replaceChildren(h('div',{class:'stack'},COURSES.map(c=>{
+    const ps=c.stops.filter(s=>s.type!=='meal').map(s=>({s,p:byId(s.id)})).filter(x=>x.p);
     const sum=ps.reduce((t,x)=>t+(x.p.costPerPerson||0),0);const unk=ps.filter(x=>x.p.costPerPerson==null).length;
     const st=ps.map(x=>status(x.p));
-    return h('article',{class:'card'},
+    return h('article',{class:'card course'},
       h('h3',null,c.title),h('p',{class:'meta'},c.tagline),
       h('div',{class:'badges'},st.includes('future')&&badge(['일부는 아직 시작 전','warn']),st.includes('expired')&&badge(['일부 종료','warn']),badge(['인스타 게시물 기준','warn'])),
-      h('ol',{class:'steps'},ps.map(x=>h('li',null,h('span',{class:'when'},x.s.when+' '),h('strong',null,x.p.name),x.s.note&&h('div',{class:'meta'},x.s.note)))),
-      h('div',{class:'cost'},'입장·이용료 2인 '+won(sum*2)+(unk?' (가격 미확인 '+unk+'곳 제외)':'')),
+      h('ol',{class:'timeline'},c.stops.map(stopRow)),
+      (c.prep||[]).length?h('div',{class:'prep'},h('strong',null,'미리 할 일'),h('ul',null,c.prep.map(t=>h('li',null,t)))):null,
+      h('div',{class:'budget'},h('strong',null,'예상 이용료 (2인)'),
+        h('ul',null,ps.map(x=>h('li',null,x.p.name+' '+(x.p.costPerPerson==null?'가격 미확인':x.p.costPerPerson===0?'무료':won(x.p.costPerPerson*2))))),
+        h('div',{class:'cost'},'합계 '+won(sum*2)+(unk?' (미확인 '+unk+'곳 제외)':'')),
+        h('div',{class:'meta'},'식비, 카페, 교통비는 포함하지 않았습니다.')),
       c.note&&h('p',{class:'meta'},c.note),
-      h('details',null,h('summary',null,'출처'),h('p',{class:'meta'},(c.sources||[]).filter(s=>safeUrl(s.url)).map((s,i)=>[i?h('br'):null,h('a',{href:s.url,target:'_blank',rel:'noopener'},String(s.label||'링크'))]))),
-      h('div',{class:'row'},h('button',{class:'btn sm primary',type:'button',onclick:()=>useCourse(c)},'이 코스로 일정 만들기')));})));}
+      h('details',null,h('summary',null,'출처'),h('p',{class:'meta'},(c.sources||[]).filter(x=>safeUrl(x.url)).map((x,i)=>[i?h('br'):null,h('a',{href:x.url,target:'_blank',rel:'noopener'},String(x.label||'링크'))]))),
+      h('div',{class:'row'},h('button',{class:'btn primary',type:'button',onclick:()=>useCourse(c)},'이 코스로 일정 만들기')));})));}
 function useCourse(c){
   const ids=c.stops.map(s=>s.id).filter(byId);
   Object.assign(S,{planId:null,title:c.title,date:'',memo:'',region:'',purposes:new Set(),days:[ids]});
