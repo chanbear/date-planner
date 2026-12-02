@@ -6,3 +6,6 @@
 - 저장: 이 기기의 브라우저(localStorage)에만 남습니다.
 - 공유: "공유 링크 복사"가 일정을 주소 뒤(`#p=...`)에 담습니다. 받은 사람이 열면 같은 일정이 보입니다.
 - 고치기: `places.json` 또는 `index.src.html`을 수정하고 `node build.js`를 실행하면 `index.html`이 다시 만들어집니다.
+
+## 사진
+`photos/`의 사진은 위키미디어 공용(Wikimedia Commons)에서 가져온 것으로, 작가와 라이선스(CC0, CC BY-SA 2.0/3.0/4.0)는 `photos.json`에 있고 화면의 사진 아래에도 표시됩니다. 800px 폭으로 줄여서 사용했습니다. 사진을 바꾸려면 `photos.json`의 항목을 고치고 `node build.js`를 실행하세요.

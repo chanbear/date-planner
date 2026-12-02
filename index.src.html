@@ -42,6 +42,9 @@ textarea{resize:vertical;min-height:64px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph{margin:-14px -14px 4px;border-radius:14px 14px 0 0;overflow:hidden;background:var(--soft)}
+.ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;height:auto}
+.ph figcaption{font-size:11px;color:var(--muted);padding:4px 14px;overflow-wrap:anywhere}
 .card h3{font:400 18px/1.35 var(--display);margin:0;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:13px}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
@@ -159,8 +162,16 @@ function detailRows(p){
   if(src.length)rows.push(h('dt',null,'출처'),h('dd',null,src.map((s,i)=>[i?h('br'):null,h('a',{href:s.url,target:'_blank',rel:'noopener'},String(s.label||'링크'))])));
   if(p.checkedAt)rows.push(h('dt',null,'확인일'),h('dd',null,p.checkedAt));
   return h('dl',null,rows);}
+function photoBlock(p){
+  const ph=p.photo;if(!ph||!/^photos\/[\w-]+\.jpg$/.test(ph.file||''))return null;
+  const lic=ph.licenseUrl&&safeUrl(ph.licenseUrl)?h('a',{href:ph.licenseUrl,target:'_blank',rel:'noopener'},ph.license):ph.license;
+  return h('figure',{class:'ph'},
+    h('img',{src:ph.file,alt:p.name+' 사진',loading:'lazy',width:800,height:533}),
+    h('figcaption',null,'사진: '+(ph.author||'작가 미상')+' · ',lic,' · ',
+      safeUrl(ph.page)?h('a',{href:ph.page,target:'_blank',rel:'noopener'},'위키미디어 공용'):'위키미디어 공용'));}
 function placeCard(p,actions){
   return h('article',{class:'card'},
+    photoBlock(p),
     h('h3',null,p.name),
     h('div',{class:'meta'},[p.region,p.area].filter(Boolean).join(' · ')+(p.durationH?' · 약 '+p.durationH+'시간':'')),
     p.summary&&h('p',null,p.summary),
