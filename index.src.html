@@ -182,7 +182,7 @@ function renderCourses(){
       (c.prep||[]).length?h('div',{class:'prep'},h('strong',null,'미리 할 일'),h('ul',null,c.prep.map(t=>h('li',null,t)))):null,
       h('div',{class:'budget'},h('strong',null,'예상 이용료 (2인)'),
         h('ul',null,ps.map(x=>h('li',null,x.p.name+' '+(x.p.costPerPerson==null?'가격 미확인':x.p.costPerPerson===0?'무료':won(x.p.costPerPerson*2))))),
-        h('div',{class:'cost'},'합계 '+won(sum*2)+(unk?' (미확인 '+unk+'곳 제외)':'')),
+        h('div',{class:'cost'},sum===0&&unk?'가격이 확인된 입장료가 없어 합계를 낼 수 없습니다 (미확인 '+unk+'곳)':'합계 '+won(sum*2)+(unk?' (미확인 '+unk+'곳 제외)':'')),
         h('div',{class:'meta'},'식비, 카페, 교통비는 포함하지 않았습니다.')),
       c.note&&h('p',{class:'meta'},c.note),
       h('details',null,h('summary',null,'출처'),h('p',{class:'meta'},(c.sources||[]).filter(x=>safeUrl(x.url)).map((x,i)=>[i?h('br'):null,h('a',{href:x.url,target:'_blank',rel:'noopener'},String(x.label||'링크'))]))),
@@ -242,7 +242,7 @@ function renderResults(){
   if(list.length){el.replaceChildren(h('div',{class:'grid'},list.map(p=>placeCard(p,addBtn(p,picked)))));return;}
   const r=S.region.trim();
   el.replaceChildren(h('p',{class:'empty'},
-    r&&!PLACES.some(regionMatches)?'“'+r+'”은(는) 아직 조사하지 않은 지역입니다. 지금은 서울·경기·인천 19곳만 있어요.'
+    r&&!PLACES.some(regionMatches)?'“'+r+'”은(는) 아직 조사하지 않은 지역입니다. 지금은 서울·경기·인천 '+PLACES.length+'곳만 있어요.'
     :S.purposes.size||r?'이 조건에 맞는 장소가 아직 없습니다. 목적을 줄이거나 바꿔 보세요.'
     :'목적이나 지역을 고르면 추천이 나옵니다.'));}
 function addBtn(p,picked){const on=picked.has(p.id);
@@ -269,7 +269,7 @@ function renderPlan(){
             h('button',{class:'btn sm',type:'button',onclick:()=>removeAt(d,i)},'빼기')));})
       :h('p',{class:'empty'},'아직 비어 있습니다.')));});
   const known=total.map(byId).filter(Boolean);const sum=known.reduce((s,p)=>s+(p.costPerPerson||0),0);const unk=known.filter(p=>p.costPerPerson==null).length;
-  if(total.length)nodes.push(h('p',{class:'total'},'입장·이용료 합계 2인 '+won(sum*2)+(unk?' (가격 미확인 '+unk+'곳 제외)':''),h('span',{class:'meta',style:'font-weight:400;display:block'},'식비, 교통비, 카페는 포함하지 않았습니다.')));
+  if(total.length)nodes.push(h('p',{class:'total'},(sum===0&&unk?'가격이 확인된 입장료가 없어 합계를 낼 수 없습니다 (미확인 '+unk+'곳)':'입장·이용료 합계 2인 '+won(sum*2)+(unk?' (가격 미확인 '+unk+'곳 제외)':'')),h('span',{class:'meta',style:'font-weight:400;display:block'},'식비, 교통비, 카페는 포함하지 않았습니다.')));
   nodes.push(h('div',null,h('label',{for:'title'},'일정 이름'),h('input',{type:'text',id:'title',value:S.title,placeholder:'예: 12월 첫 주말 성수·서울숲',maxlength:60,oninput:e=>{S.title=e.target.value;shareUrl='';}})));
   nodes.push(h('div',null,h('label',{for:'date'},'날짜'),h('input',{type:'date',id:'date',value:S.date,onchange:e=>{S.date=e.target.value;shareUrl='';}})));
   nodes.push(h('div',null,h('label',{for:'memo'},'메모'),h('textarea',{id:'memo',maxlength:500,oninput:e=>{S.memo=e.target.value;shareUrl='';}},S.memo)));

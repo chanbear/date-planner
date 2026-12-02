@@ -5,11 +5,35 @@
       "title": "겨울 불빛 도심 산책",
       "tagline": "북촌 산책, 덕수궁 야간, 신세계 파사드로 이어지는 도심 하루 코스",
       "stops": [
-        {"id": "bukchon", "time": "13:00", "note": "한옥 골목을 걷는 코스는 보통 2시간 반쯤 걸립니다."},
-        {"type": "meal", "time": "15:30", "name": "카페 쉬어가기(장소 미정)", "note": "북촌 근처에서 직접 고르세요.", "mapQuery": "안국역 카페"},
-        {"id": "deoksugung", "time": "17:30", "note": "해 질 무렵 도착하면 낮과 밤 모습을 둘 다 봅니다. 야간 개방은 21시까지, 입장은 20시까지입니다."},
-        {"type": "meal", "time": "19:00", "name": "저녁 식사(장소 미정)", "note": "덕수궁·시청 근처에서 직접 고르세요.", "mapQuery": "시청역 맛집"},
-        {"id": "shinsegae-facade", "time": "20:30", "note": "17:00~24:00 운영. 해가 진 뒤라 영상이 또렷합니다."}
+        {
+          "id": "bukchon",
+          "time": "13:00",
+          "note": "한옥 골목을 걷는 코스는 보통 2시간 반쯤 걸립니다."
+        },
+        {
+          "type": "meal",
+          "time": "15:30",
+          "name": "카페 쉬어가기(장소 미정)",
+          "note": "북촌 근처에서 직접 고르세요.",
+          "mapQuery": "안국역 카페"
+        },
+        {
+          "id": "deoksugung",
+          "time": "17:30",
+          "note": "해 질 무렵 도착하면 낮과 밤 모습을 둘 다 봅니다. 야간 개방은 21시까지, 입장은 20시까지입니다."
+        },
+        {
+          "type": "meal",
+          "time": "19:00",
+          "name": "저녁 식사(장소 미정)",
+          "note": "덕수궁·시청 근처에서 직접 고르세요.",
+          "mapQuery": "시청역 맛집"
+        },
+        {
+          "id": "shinsegae-facade",
+          "time": "20:30",
+          "note": "17:00~24:00 운영. 해가 진 뒤라 영상이 또렷합니다."
+        }
       ],
       "prep": [
         "덕수궁은 월요일에 쉽니다. 월요일을 피해 날짜를 잡으세요.",
@@ -17,8 +41,14 @@
       ],
       "note": "추천 시각은 대략입니다. 장소 사이 이동은 지하철이나 도보로 하고, 시간은 카카오맵으로 확인하세요.",
       "sources": [
-        {"label": "인스타 서울 크리스마스 행사 11곳(2026-11 게시)", "url": "https://www.instagram.com/p/DfZhb14EgQ3/"},
-        {"label": "덕수궁 관람안내(궁능유적본부)", "url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+        {
+          "label": "인스타 서울 크리스마스 행사 11곳(2026-11 게시)",
+          "url": "https://www.instagram.com/p/DfZhb14EgQ3/"
+        },
+        {
+          "label": "덕수궁 관람안내(궁능유적본부)",
+          "url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+        }
       ]
     },
     {
@@ -26,12 +56,42 @@
       "title": "잠실 크리스마스 하루",
       "tagline": "전망대, 크리스마스 마켓, 매직캐슬 야간 행사까지 잠실 한곳에서",
       "stops": [
-        {"type": "meal", "time": "11:30", "name": "점심 식사(장소 미정)", "note": "잠실에서 직접 고르세요.", "mapQuery": "잠실역 맛집"},
-        {"id": "seoul-sky", "time": "13:00", "note": "롯데월드 어드벤처로 바꿔도 됩니다(정가 성인 67,000원, 온라인 예매가 더 저렴). 그러면 이 뒤 일정은 저녁으로 옮기세요."},
-        {"type": "meal", "time": "15:30", "name": "카페 쉬어가기(장소 미정)", "note": "마켓 입장 전에 몸을 녹이세요.", "mapQuery": "잠실역 카페"},
-        {"id": "jamsil-xmas-market", "time": "17:00", "note": "일반 입장은 사전예약이거나 현장 대기입니다. 해가 지면 조명이 켜집니다."},
-        {"type": "meal", "time": "19:00", "name": "저녁 식사(장소 미정)", "note": "잠실에서 직접 고르세요.", "mapQuery": "잠실역 맛집"},
-        {"id": "magic-castle-wishes", "time": "20:30", "note": "운영 시간과 입장 조건은 롯데월드 공식 안내에서 확인하세요."}
+        {
+          "type": "meal",
+          "time": "11:30",
+          "name": "점심 식사(장소 미정)",
+          "note": "잠실에서 직접 고르세요.",
+          "mapQuery": "잠실역 맛집"
+        },
+        {
+          "id": "seoul-sky",
+          "time": "13:00",
+          "note": "롯데월드 어드벤처로 바꿔도 됩니다(정가 성인 67,000원, 온라인 예매가 더 저렴). 그러면 이 뒤 일정은 저녁으로 옮기세요."
+        },
+        {
+          "type": "meal",
+          "time": "15:30",
+          "name": "카페 쉬어가기(장소 미정)",
+          "note": "마켓 입장 전에 몸을 녹이세요.",
+          "mapQuery": "잠실역 카페"
+        },
+        {
+          "id": "jamsil-xmas-market",
+          "time": "17:00",
+          "note": "일반 입장은 사전예약이거나 현장 대기입니다. 해가 지면 조명이 켜집니다."
+        },
+        {
+          "type": "meal",
+          "time": "19:00",
+          "name": "저녁 식사(장소 미정)",
+          "note": "잠실에서 직접 고르세요.",
+          "mapQuery": "잠실역 맛집"
+        },
+        {
+          "id": "magic-castle-wishes",
+          "time": "20:30",
+          "note": "운영 시간과 입장 조건은 롯데월드 공식 안내에서 확인하세요."
+        }
       ],
       "prep": [
         "서울스카이는 관람일 예약이 매월 1일부터 열립니다(공식). 주말은 미리 예약하세요.",
@@ -41,9 +101,18 @@
       ],
       "note": "추천 시각은 대략입니다. 서울스카이는 해 질 무렵(겨울 17시 전후)에 올라가고 싶다면 14시 30분쯤으로 늦춰도 좋습니다.",
       "sources": [
-        {"label": "인스타 서울 크리스마스 행사 11곳(2026-11 게시)", "url": "https://www.instagram.com/p/DfZhb14EgQ3/"},
-        {"label": "롯데타운 크리스마스 마켓 2026 안내(블로그)", "url": "https://www.trvlogue.com/ko/lotte-world-christmas-market-2026"},
-        {"label": "서울스카이 티켓(공식)", "url": "https://seoulsky.lotteworld.com/price/info/ticket"}
+        {
+          "label": "인스타 서울 크리스마스 행사 11곳(2026-11 게시)",
+          "url": "https://www.instagram.com/p/DfZhb14EgQ3/"
+        },
+        {
+          "label": "롯데타운 크리스마스 마켓 2026 안내(블로그)",
+          "url": "https://www.trvlogue.com/ko/lotte-world-christmas-market-2026"
+        },
+        {
+          "label": "서울스카이 티켓(공식)",
+          "url": "https://seoulsky.lotteworld.com/price/info/ticket"
+        }
       ]
     },
     {
@@ -51,12 +120,40 @@
       "title": "광화문·청계천 겨울 (12/11부터)",
       "tagline": "경복궁, 서울광장 스케이트, 광화문마켓, 청계천 등불 축제",
       "stops": [
-        {"id": "gyeongbokgung", "time": "11:00", "note": "겨울에는 17시에 닫고 입장은 16시까지입니다. 한복을 입고 가면 무료입니다."},
-        {"type": "meal", "time": "13:30", "name": "점심 식사(장소 미정)", "note": "광화문 근처에서 직접 고르세요.", "mapQuery": "광화문 맛집"},
-        {"id": "seoul-plaza-skate", "time": "15:00", "note": "12/18 개장 예정(인스타 기준). 대여 포함 1시간이라 시간이 정해져 있습니다."},
-        {"id": "gwanghwamun-market", "time": "17:00", "note": "12/11부터. 해가 지면 서울라이트 조명이 켜집니다."},
-        {"type": "meal", "time": "18:30", "name": "저녁 식사(장소 미정)", "note": "종로·청계천 근처에서 직접 고르세요.", "mapQuery": "종각역 맛집"},
-        {"id": "cheonggye-lantern", "time": "20:00", "note": "12/11부터. 청계천을 따라 걸으며 등을 봅니다."}
+        {
+          "id": "gyeongbokgung",
+          "time": "11:00",
+          "note": "겨울에는 17시에 닫고 입장은 16시까지입니다. 한복을 입고 가면 무료입니다."
+        },
+        {
+          "type": "meal",
+          "time": "13:30",
+          "name": "점심 식사(장소 미정)",
+          "note": "광화문 근처에서 직접 고르세요.",
+          "mapQuery": "광화문 맛집"
+        },
+        {
+          "id": "seoul-plaza-skate",
+          "time": "15:00",
+          "note": "12/18 개장 예정(인스타 기준). 대여 포함 1시간이라 시간이 정해져 있습니다."
+        },
+        {
+          "id": "gwanghwamun-market",
+          "time": "17:00",
+          "note": "12/11부터. 해가 지면 서울라이트 조명이 켜집니다."
+        },
+        {
+          "type": "meal",
+          "time": "18:30",
+          "name": "저녁 식사(장소 미정)",
+          "note": "종로·청계천 근처에서 직접 고르세요.",
+          "mapQuery": "종각역 맛집"
+        },
+        {
+          "id": "cheonggye-lantern",
+          "time": "20:00",
+          "note": "12/11부터. 청계천을 따라 걸으며 등을 봅니다."
+        }
       ],
       "prep": [
         "12/11 이전에는 이 코스를 하지 못합니다. 스케이트장까지 넣으려면 12/18 이후로 잡으세요.",
@@ -66,9 +163,182 @@
       ],
       "note": "추천 시각은 대략입니다. 스케이트를 타지 않으려면 그 시간에 카페에서 쉬어도 됩니다.",
       "sources": [
-        {"label": "인스타 서울 크리스마스 행사 11곳(2026-11 게시)", "url": "https://www.instagram.com/p/DfZhb14EgQ3/"},
-        {"label": "서울빛초롱축제 2026 안내(블로그)", "url": "https://www.yugacrew.com/crewletter/seoul-lantern-festival-2026"},
-        {"label": "서울광장 스케이트장 지난 시즌(서울시)", "url": "https://mediahub.seoul.go.kr/archives/2016523"}
+        {
+          "label": "인스타 서울 크리스마스 행사 11곳(2026-11 게시)",
+          "url": "https://www.instagram.com/p/DfZhb14EgQ3/"
+        },
+        {
+          "label": "서울빛초롱축제 2026 안내(블로그)",
+          "url": "https://www.yugacrew.com/crewletter/seoul-lantern-festival-2026"
+        },
+        {
+          "label": "서울광장 스케이트장 지난 시즌(서울시)",
+          "url": "https://mediahub.seoul.go.kr/archives/2016523"
+        }
+      ]
+    },
+    {
+      "id": "seongsu-day",
+      "title": "성수 감성 하루",
+      "tagline": "서울숲 산책, 젤라또, 음악 카페, 생맥주까지 성수에서 이어지는 하루",
+      "stops": [
+        {
+          "id": "seongsu",
+          "time": "14:00",
+          "note": "서울숲을 걷다가 연무장길 쪽으로 넘어갑니다."
+        },
+        {
+          "id": "questo-gelato",
+          "time": "16:00",
+          "note": "인스타 게시물에서 데이트 치트키로 소개된 젤라또 가게"
+        },
+        {
+          "id": "sound-provider",
+          "time": "17:30",
+          "note": "낮에는 카페, 저녁에는 바. 직접 만든 푸딩과 올리브유 아이스크림"
+        },
+        {
+          "type": "meal",
+          "time": "18:30",
+          "name": "저녁 식사(장소 미정)",
+          "note": "성수에서 직접 고르세요.",
+          "mapQuery": "성수역 맛집"
+        },
+        {
+          "id": "sapporo-beerstand",
+          "time": "20:00",
+          "note": "21:40에 닫으니 늦기 전에 가세요."
+        }
+      ],
+      "prep": [
+        "사운드프로바이더와 퀘스토 젤라또의 영업시간은 2025년 게시물 기준입니다. 가기 전에 가게 인스타에서 확인하세요.",
+        "삿포로 비어스탠드는 월요일에만 15:00에 엽니다(인스타 게시물 기준).",
+        "성수 팝업은 기간이 짧습니다. 가는 날 인스타에서 진행 중인 팝업을 찾아보세요."
+      ],
+      "note": "추천 시각은 대략입니다. 가게 사이 이동은 도보나 지하철이고, 카카오맵으로 확인하세요.",
+      "sources": [
+        {
+          "label": "인스타 게시물(2026-11 삿포로)",
+          "url": "https://www.instagram.com/p/DgG5-GBGlrB/"
+        },
+        {
+          "label": "인스타 게시물(2025-08 사운드프로바이더)",
+          "url": "https://www.instagram.com/p/DN3A80r0pp6/"
+        },
+        {
+          "label": "인스타 게시물(2025-09 퀘스토 젤라또)",
+          "url": "https://www.instagram.com/p/DOI6kOICZoC/"
+        }
+      ]
+    },
+    {
+      "id": "anguk-bukchon-day",
+      "title": "안국·북촌 한옥 데이트",
+      "tagline": "미니 도자기 구경, 한옥 골목 산책, 공예박물관 뷰 카페, 익선동 저녁",
+      "stops": [
+        {
+          "id": "bukchon-mini-ceramic",
+          "time": "12:00",
+          "note": "11:00에 열고 평일 화~목이 한산하다고 합니다."
+        },
+        {
+          "id": "bukchon",
+          "time": "13:00",
+          "note": "한옥 골목을 걷는 코스는 보통 2시간 반쯤 걸립니다."
+        },
+        {
+          "id": "rewind-seoul",
+          "time": "15:45",
+          "note": "19:00에 닫고 통창 뷰가 유명합니다. 안국역 1번 출구에서 도보 3분."
+        },
+        {
+          "id": "ikseon",
+          "time": "17:30",
+          "note": "한옥 골목 구경"
+        },
+        {
+          "type": "meal",
+          "time": "19:00",
+          "name": "저녁 식사(장소 미정)",
+          "note": "익선동·종로3가 근처에서 직접 고르세요.",
+          "mapQuery": "종로3가역 맛집"
+        }
+      ],
+      "prep": [
+        "리와인드 서울은 화~일 10:00~19:00로 소개돼 월요일은 쉬는 것으로 보입니다. 인스타 게시물 기준이라 가기 전에 확인하세요.",
+        "북촌 미니 도자기 가게는 이름을 확인하지 못했습니다. 주소(계동길 76)로 찾으세요.",
+        "주말 낮 북촌은 붐빕니다."
+      ],
+      "note": "추천 시각은 대략입니다. 북촌 코스 소요 시간은 서울시 미디어허브 글을 참고했습니다.",
+      "sources": [
+        {
+          "label": "인스타 게시물(2026-04 리와인드 서울)",
+          "url": "https://www.instagram.com/p/DXaoB6ok5V4/"
+        },
+        {
+          "label": "인스타 게시물(2026-11 북촌 미니 도자기)",
+          "url": "https://www.instagram.com/p/DgUB4S-k3eJ/"
+        },
+        {
+          "label": "북촌한옥마을(서울시 미디어허브)",
+          "url": "https://mediahub.seoul.go.kr/archives/2010309"
+        }
+      ]
+    },
+    {
+      "id": "gangnam-winter-indoor",
+      "title": "강남 겨울 실내·스케이트",
+      "tagline": "폰 케이스 만들기, 아이스링크, 코엑스 별마당도서관 크리스마스",
+      "stops": [
+        {
+          "type": "meal",
+          "time": "12:30",
+          "name": "점심 식사(장소 미정)",
+          "note": "신사·도산 근처에서 직접 고르세요.",
+          "mapQuery": "신사역 맛집"
+        },
+        {
+          "id": "casetify-dosan",
+          "time": "14:00",
+          "note": "11:00~20:00 운영. 커플 케이스를 같이 꾸미고, 스탬프를 모으면 2층 포토부스 무료 사진."
+        },
+        {
+          "id": "gt-ice-rink",
+          "time": "16:00",
+          "note": "12/1 개장. 개장 초라 얼음이 단단하지 않았다는 후기가 있습니다."
+        },
+        {
+          "id": "starfield-library",
+          "time": "18:00",
+          "note": "크리스마스 장식. 12/12에는 10CM 캐럴 공연(인스타 기준)."
+        },
+        {
+          "type": "meal",
+          "time": "19:30",
+          "name": "저녁 식사(장소 미정)",
+          "note": "코엑스·삼성역 근처에서 직접 고르세요.",
+          "mapQuery": "삼성역 맛집"
+        }
+      ],
+      "prep": [
+        "GT아이스링크의 운영 시간과 종료일은 확인하지 못했습니다. 가기 전에 확인하세요.",
+        "CASETiFY 입장은 무료인지, 케이스 값은 얼마인지 확인하지 못했습니다.",
+        "세 곳 사이 이동 시간은 카카오맵으로 확인하세요."
+      ],
+      "note": "추천 시각은 대략입니다. 인스타 게시물이 출처라 모두 재확인이 필요합니다.",
+      "sources": [
+        {
+          "label": "인스타 게시물(2026-11 CASETiFY)",
+          "url": "https://www.instagram.com/p/Df52XKtTcOg/"
+        },
+        {
+          "label": "인스타 게시물(2026-12 GT아이스링크)",
+          "url": "https://www.instagram.com/p/DgZm9Ugk6J1/"
+        },
+        {
+          "label": "인스타 게시물(2026-12 서울 소식)",
+          "url": "https://www.instagram.com/p/DgcA11xk1LE/"
+        }
       ]
     }
   ]
