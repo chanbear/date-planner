@@ -9,3 +9,6 @@
 
 ## 사진
 `photos/`의 사진은 위키미디어 공용(Wikimedia Commons)에서 가져온 것으로, 작가와 라이선스(CC0, CC BY-SA 2.0/3.0/4.0)는 `photos.json`에 있고 화면의 사진 아래에도 표시됩니다. 800px 폭으로 줄여서 사용했습니다. 사진을 바꾸려면 `photos.json`의 항목을 고치고 `node build.js`를 실행하세요.
+
+## 추천 코스
+`courses.json`에 하루 코스가 있고, 코스의 `stops[].id`는 `places.json`의 장소 id입니다. 행사처럼 기간이 있는 장소는 `from`/`until`(YYYY-MM-DD)을 적으면 시작 전에는 "N/N부터" 표시가, 끝난 뒤에는 추천에서 빠집니다.

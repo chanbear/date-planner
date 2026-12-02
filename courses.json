@@ -1,0 +1,52 @@
+{
+  "courses": [
+    {
+      "id": "winter-lights-downtown",
+      "title": "겨울 불빛 도심 산책",
+      "tagline": "북촌 산책, 덕수궁 야간, 신세계 파사드로 이어지는 도심 하루 코스",
+      "stops": [
+        {"id": "bukchon", "when": "낮", "note": "한옥 골목을 걷고 근처 카페에서 쉬기"},
+        {"id": "deoksugung", "when": "저녁", "note": "야간 개방은 21시까지, 입장은 20시까지"},
+        {"id": "shinsegae-facade", "when": "밤", "note": "17:00~24:00 운영"}
+      ],
+      "note": "덕수궁은 월요일에 쉽니다. 세 곳 사이 이동은 지하철이나 도보로 하고, 시간은 카카오맵으로 확인하세요.",
+      "sources": [
+        {"label": "인스타 서울 크리스마스 행사 11곳(2026-11 게시)", "url": "https://www.instagram.com/p/DfZhb14EgQ3/"},
+        {"label": "덕수궁 관람안내(궁능유적본부)", "url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}
+      ]
+    },
+    {
+      "id": "jamsil-christmas-day",
+      "title": "잠실 크리스마스 하루",
+      "tagline": "전망대, 크리스마스 마켓, 매직캐슬 야간 행사까지 잠실 한곳에서",
+      "stops": [
+        {"id": "seoul-sky", "when": "낮", "note": "롯데월드 어드벤처로 바꿔도 됩니다(정가 성인 67,000원, 온라인 예매가 더 저렴)"},
+        {"id": "jamsil-xmas-market", "when": "저녁", "note": "일반 입장은 사전예약이거나 현장 대기. 다음 예약 오픈 12/7 14:00"},
+        {"id": "magic-castle-wishes", "when": "밤", "note": "입장 조건은 공식 안내에서 확인"}
+      ],
+      "note": "패스트패스(줄 서지 않고 들어가는 유료 입장) 요금이 자료마다 달라서 합계에는 넣지 않았습니다.",
+      "sources": [
+        {"label": "인스타 서울 크리스마스 행사 11곳(2026-11 게시)", "url": "https://www.instagram.com/p/DfZhb14EgQ3/"},
+        {"label": "롯데타운 크리스마스 마켓 2026 안내(블로그)", "url": "https://www.trvlogue.com/ko/lotte-world-christmas-market-2026"},
+        {"label": "서울스카이 티켓(공식)", "url": "https://seoulsky.lotteworld.com/price/info/ticket"}
+      ]
+    },
+    {
+      "id": "gwanghwamun-cheonggye-winter",
+      "title": "광화문·청계천 겨울 (12/11부터)",
+      "tagline": "경복궁, 서울광장 스케이트, 광화문마켓, 청계천 등불 축제",
+      "stops": [
+        {"id": "gyeongbokgung", "when": "낮", "note": "화요일 휴궁, 겨울에는 17시에 닫고 입장은 16시까지"},
+        {"id": "seoul-plaza-skate", "when": "오후", "note": "12/18 개장 예정(인스타 기준)"},
+        {"id": "gwanghwamun-market", "when": "저녁", "note": "12/11부터"},
+        {"id": "cheonggye-lantern", "when": "밤", "note": "12/11부터"}
+      ],
+      "note": "12/11 전에는 하지 못하는 코스입니다. 광화문마켓과 서울라이트, 서울광장 스케이트장의 올해 일정은 공식 자료에서 확인하지 못했습니다.",
+      "sources": [
+        {"label": "인스타 서울 크리스마스 행사 11곳(2026-11 게시)", "url": "https://www.instagram.com/p/DfZhb14EgQ3/"},
+        {"label": "서울빛초롱축제 2026 안내(블로그)", "url": "https://www.yugacrew.com/crewletter/seoul-lantern-festival-2026"},
+        {"label": "서울광장 스케이트장 지난 시즌(서울시)", "url": "https://mediahub.seoul.go.kr/archives/2016523"}
+      ]
+    }
+  ]
+}

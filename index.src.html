@@ -45,6 +45,8 @@ textarea{resize:vertical;min-height:64px}
 .ph{margin:-14px -14px 4px;border-radius:14px 14px 0 0;overflow:hidden;background:var(--soft)}
 .ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;height:auto}
 .ph figcaption{font-size:11px;color:var(--muted);padding:4px 14px;overflow-wrap:anywhere}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.when{font-size:12px;color:var(--accent);font-weight:700}
 .card h3{font:400 18px/1.35 var(--display);margin:0;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:13px}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
@@ -77,6 +79,12 @@ a{color:var(--accent)}
 <p class="notice">가격과 운영 정보는 2026-12-02에 확인했습니다. 블로그나 기사에서 가져온 값은 “재확인 필요”로 표시했습니다. 예약하기 전에 공식 링크에서 다시 확인하세요.</p>
 <p class="notice" id="shared" hidden>링크로 받은 일정입니다. “저장”을 누르면 이 기기에 복사본이 저장됩니다.</p>
 
+<section aria-labelledby="h-courses">
+<h2 id="h-courses">추천 코스</h2>
+<p class="meta" style="margin:-4px 0 12px">인스타그램 게시물과 공식 자료를 보고 짠 하루 코스입니다. 아래 조건을 고르지 않고 바로 쓸 수 있어요.</p>
+<div id="courses"></div>
+</section>
+
 <section aria-labelledby="h-cond">
 <h2 id="h-cond"><span class="no">1</span>어떤 데이트인가요?</h2>
 <div class="panel">
@@ -107,7 +115,10 @@ a{color:var(--accent)}
 
 <script id="places" type="application/json">__PLACES__</script>
 <script>
-const PLACES = JSON.parse(document.getElementById('places').textContent).places;
+const DATA = JSON.parse(document.getElementById('places').textContent);
+const PLACES = DATA.places, COURSES = DATA.courses || [];
+const TODAY = new Date().toISOString().slice(0,10);
+const status = p => p.until && p.until < TODAY ? 'expired' : p.from && p.from > TODAY ? 'future' : 'ok';
 const PURPOSES = ['힐링','맛집·카페','액티비티','전시·문화','기념일','야경'];
 const REGIONS = ['서울','경기','인천'];
 const NIGHTS = [[0,'당일'],[1,'1박 2일'],[2,'2박 3일'],[3,'3박 4일']];
@@ -134,8 +145,29 @@ const store={
 
 function regionMatches(p){const r=S.region.trim();return !r||p.region.includes(r)||r.includes(p.region)||p.area.includes(r)||r.includes(p.area)||p.name.includes(r);}
 function recommended(){
-  return PLACES.filter(regionMatches).map(p=>({p,s:p.purposes.filter(x=>S.purposes.has(x)).length}))
+  return PLACES.filter(p=>status(p)!=='expired').filter(regionMatches).map(p=>({p,s:p.purposes.filter(x=>S.purposes.has(x)).length}))
     .filter(x=>!S.purposes.size||x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.p);}
+
+/* ---------- courses ---------- */
+function renderCourses(){
+  const el=document.getElementById('courses');
+  el.replaceChildren(h('div',{class:'grid'},COURSES.map(c=>{
+    const ps=c.stops.map(s=>({s,p:byId(s.id)})).filter(x=>x.p);
+    const sum=ps.reduce((t,x)=>t+(x.p.costPerPerson||0),0);const unk=ps.filter(x=>x.p.costPerPerson==null).length;
+    const st=ps.map(x=>status(x.p));
+    return h('article',{class:'card'},
+      h('h3',null,c.title),h('p',{class:'meta'},c.tagline),
+      h('div',{class:'badges'},st.includes('future')&&badge(['일부는 아직 시작 전','warn']),st.includes('expired')&&badge(['일부 종료','warn']),badge(['인스타 게시물 기준','warn'])),
+      h('ol',{class:'steps'},ps.map(x=>h('li',null,h('span',{class:'when'},x.s.when+' '),h('strong',null,x.p.name),x.s.note&&h('div',{class:'meta'},x.s.note)))),
+      h('div',{class:'cost'},'입장·이용료 2인 '+won(sum*2)+(unk?' (가격 미확인 '+unk+'곳 제외)':'')),
+      c.note&&h('p',{class:'meta'},c.note),
+      h('details',null,h('summary',null,'출처'),h('p',{class:'meta'},(c.sources||[]).filter(s=>safeUrl(s.url)).map((s,i)=>[i?h('br'):null,h('a',{href:s.url,target:'_blank',rel:'noopener'},String(s.label||'링크'))]))),
+      h('div',{class:'row'},h('button',{class:'btn sm primary',type:'button',onclick:()=>useCourse(c)},'이 코스로 일정 만들기')));})));}
+function useCourse(c){
+  const ids=c.stops.map(s=>s.id).filter(byId);
+  Object.assign(S,{planId:null,title:c.title,date:'',memo:'',region:'',purposes:new Set(),days:[ids]});
+  setNights(0);document.getElementById('region').value='';shareUrl='';
+  renderFilters();renderResults();renderPlan();document.getElementById('h-plan').scrollIntoView({behavior:'smooth'});}
 
 /* ---------- filters ---------- */
 function chipRow(el,items,isOn,onClick){el.replaceChildren(...items.map(([v,l])=>h('button',{class:'chip',type:'button','aria-pressed':String(isOn(v)),onclick:()=>onClick(v)},l)));}
@@ -175,7 +207,7 @@ function placeCard(p,actions){
     h('h3',null,p.name),
     h('div',{class:'meta'},[p.region,p.area].filter(Boolean).join(' · ')+(p.durationH?' · 약 '+p.durationH+'시간':'')),
     p.summary&&h('p',null,p.summary),
-    h('div',{class:'badges'},badge(BOOK[p.booking]||BOOK.unknown),badge(PSRC[p.priceSource]||PSRC.unverified),(p.purposes||[]).map(x=>h('span',{class:'badge'},x))),
+    h('div',{class:'badges'},status(p)==='future'&&badge([p.from.slice(5).replace('-','/')+'부터','warn']),badge(BOOK[p.booking]||BOOK.unknown),badge(PSRC[p.priceSource]||PSRC.unverified),(p.purposes||[]).map(x=>h('span',{class:'badge'},x))),
     h('div',{class:'cost'},costText(p)),
     h('details',null,h('summary',null,'자세히'),detailRows(p)),
     actions);}
@@ -270,7 +302,7 @@ function renderSaved(){
 
 /* ---------- boot ---------- */
 saved=store.read();
-renderFilters();renderResults();renderPlan();renderSaved();loadFromHash();
+renderCourses();renderFilters();renderResults();renderPlan();renderSaved();loadFromHash();
 </script>
 </body>
 </html>
