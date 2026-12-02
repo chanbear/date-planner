@@ -223,7 +223,7 @@ function photoBlock(p){
   const lic=ph.licenseUrl&&safeUrl(ph.licenseUrl)?h('a',{href:ph.licenseUrl,target:'_blank',rel:'noopener'},ph.license):ph.license;
   return h('figure',{class:'ph'},
     h('img',{src:ph.file,alt:p.name+' 사진',loading:'lazy',width:800,height:533}),
-    h('figcaption',null,'사진: '+(ph.author||'작가 미상')+' · ',lic,' · ',
+    h('figcaption',null,ph.note&&h('div',null,String(ph.note).slice(0,80)),'사진: '+(ph.author||'작가 미상')+' · ',lic,' · ',
       safeUrl(ph.page)?h('a',{href:ph.page,target:'_blank',rel:'noopener'},'위키미디어 공용'):'위키미디어 공용'));}
 function placeCard(p,actions){
   return h('article',{class:'card'},

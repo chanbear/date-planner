@@ -131,5 +131,53 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chinatown,_incheon_20230430_002.jpg"
+ },
+ "shinsegae-facade": {
+  "file": "photos/shinsegae-facade.jpg",
+  "author": "Abasaa",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Shinsegae_Department_Store_Main_Store_at_night_01.JPG",
+  "note": "건물 야간 모습입니다(미디어 파사드 행사 사진 아님)"
+ },
+ "jamsil-xmas-market": {
+  "file": "photos/jamsil-xmas-market.jpg",
+  "author": "kallerna",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lotte_World_night_view_2.jpg",
+  "note": "마켓이 열리는 롯데월드타워 일대의 야경입니다(행사 사진 아님)"
+ },
+ "magic-castle-wishes": {
+  "file": "photos/magic-castle-wishes.jpg",
+  "author": "SJ Yang",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lotte_World.jpg",
+  "note": "롯데월드 어드벤처 실내 모습입니다(행사 사진 아님)"
+ },
+ "seoul-plaza-skate": {
+  "file": "photos/seoul-plaza-skate.jpg",
+  "author": "Republic of Korea",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seoul_Plaza_IceSatingRink_20150106_03_(15598454103).jpg",
+  "note": "2015년 스케이트장 모습입니다"
+ },
+ "gwanghwamun-market": {
+  "file": "photos/gwanghwamun-market.jpg",
+  "author": "Tristan Surtel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_Plaza,_Seoul.jpg",
+  "note": "광화문광장 평소 모습입니다(행사 사진 아님)"
+ },
+ "cheonggye-lantern": {
+  "file": "photos/cheonggye-lantern.jpg",
+  "author": "Ken Eckert",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lantern_Festival_Boaters_at_Cheonggyecheon_Stream.jpg",
+  "note": "청계천 등불 축제 모습입니다"
  }
 }
