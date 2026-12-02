@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>데이트 일정 플래너</title>
+<meta name="description" content="목적·지역·기간을 고르면 데이트 장소를 추천하고, 일정을 만들어 링크로 공유합니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: teal header band, then 4 numbered steps (조건 → 추천 → 일정 → 저장·공유) in one column; cards wrap at phone width. */
+:root{--bg:#f3f6f5;--surface:#fff;--fg:#17302d;--muted:#52665f;--line:#d5e0dc;--accent:#0f766e;--accent-fg:#fff;--soft:#e2f1ee;--ok:#1b6e4f;--warn:#8a5a00;--hero:#0f766e;--hero-fg:#fff;
+--display:"Gowun Dodum","Noto Sans KR",sans-serif;--body:"Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1716;--surface:#16211f;--fg:#e4efec;--muted:#9bb0aa;--line:#2a3a37;--accent:#4fd1c0;--accent-fg:#06211d;--soft:#173430;--ok:#5fd0a0;--warn:#f0bf5a;--hero:#12312d;--hero-fg:#e4efec;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1716;--surface:#16211f;--fg:#e4efec;--muted:#9bb0aa;--line:#2a3a37;--accent:#4fd1c0;--accent-fg:#06211d;--soft:#173430;--ok:#5fd0a0;--warn:#f0bf5a;--hero:#12312d;--hero-fg:#e4efec;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.band{background:var(--hero);color:var(--hero-fg);padding-top:max(28px,env(safe-area-inset-top,0px));padding-bottom:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band>div{max-width:760px;margin:0 auto}
+.wrap{padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+h1{font:400 30px/1.25 var(--display);margin:0;text-wrap:balance}
+h2{font:400 21px/1.3 var(--display);margin:0 0 12px;text-wrap:balance;display:flex;gap:10px;align-items:baseline}
+h2 .no{font:700 13px var(--body);color:var(--accent-fg);background:var(--accent);border-radius:6px;padding:1px 8px;font-variant-numeric:tabular-nums}
+p{margin:0}
+.lead{opacity:.85;margin-top:6px}
+.notice{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px}
+section{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+label,.lab{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button,input,select,textarea{font:inherit;color:inherit}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 14px;cursor:pointer;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
+input[type=text],input[type=date],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;min-height:40px}
+textarea{resize:vertical;min-height:64px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font:400 18px/1.35 var(--display);margin:0;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:13px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--muted)}
+.badge.ok{color:var(--ok);border-color:var(--ok)}
+.badge.warn{color:var(--warn);border-color:var(--warn)}
+.cost{font-weight:700;font-variant-numeric:tabular-nums}
+details{font-size:14px}
+summary{cursor:pointer;color:var(--accent);font-weight:500;min-height:28px}
+dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+dt{color:var(--muted);font-size:13px}
+dd{margin:0;min-width:0;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.day{display:flex;flex-direction:column;gap:8px}
+.day>h3{font:400 17px var(--display);margin:0}
+.item{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.item>div:first-child{min-width:0;flex:1 1 180px}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+.total{font-weight:700;font-variant-numeric:tabular-nums}
+.saved{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.saved:first-child{border-top:0;padding-top:0}
+</style>
+</head>
+<body>
+<div class="band"><div>
+<h1>데이트 일정 플래너</h1>
+<p class="lead">목적과 지역, 기간을 고르면 장소를 추천하고, 만든 일정은 링크로 보냅니다.</p>
+</div></div>
+<div class="wrap"><main>
+<p class="notice">가격과 운영 정보는 2026-12-02에 확인했습니다. 블로그나 기사에서 가져온 값은 “재확인 필요”로 표시했습니다. 예약하기 전에 공식 링크에서 다시 확인하세요.</p>
+<p class="notice" id="shared" hidden>링크로 받은 일정입니다. “저장”을 누르면 이 기기에 복사본이 저장됩니다.</p>
+
+<section aria-labelledby="h-cond">
+<h2 id="h-cond"><span class="no">1</span>어떤 데이트인가요?</h2>
+<div class="panel">
+<div><span class="lab">목적 (여러 개 선택)</span><div class="chips" id="purposes"></div></div>
+<div><label for="region">지역</label>
+<div class="chips" id="regions" style="margin-bottom:8px"></div>
+<input type="text" id="region" placeholder="직접 입력 (예: 성수, 송도)" autocomplete="off"></div>
+<div><span class="lab">기간</span><div class="chips" id="nights"></div></div>
+</div>
+</section>
+
+<section aria-labelledby="h-rec">
+<h2 id="h-rec"><span class="no">2</span>추천 장소</h2>
+<div id="results"></div>
+</section>
+
+<section aria-labelledby="h-plan">
+<h2 id="h-plan"><span class="no">3</span>내 일정</h2>
+<div class="panel" id="plan"></div>
+</section>
+
+<section aria-labelledby="h-saved">
+<h2 id="h-saved"><span class="no">4</span>저장한 일정</h2>
+<div class="panel" id="saved"></div>
+<p class="meta" style="margin-top:8px">저장한 일정은 이 기기의 브라우저에만 남습니다. 다른 사람과 나누려면 일정에서 “공유 링크 복사”를 누르세요.</p>
+</section>
+</main></div>
+
+<script id="places" type="application/json">{"checkedAt":"2026-12-02","note":"priceSource: official=공식 사이트/공공기관 안내, secondary=블로그·예매대행·기사(공식 재확인 필요), unverified=가격 미확인. 지도 링크는 좌표 대신 카카오맵 이름 검색을 쓴다.","places":[{"id":"n-seoul-tower","name":"N서울타워","region":"서울","area":"남산","purposes":["야경","기념일","액티비티"],"summary":"남산 정상 전망대. 케이블카로 올라갈 수 있다.","experience":"전망대 관람, 남산 케이블카 이용","costPerPerson":29000,"costNote":"전망대 대인 29,000원(소인·65세 이상 23,000원). 케이블카 별도: 대인 왕복 15,000원/편도 12,000원.","priceSource":"official","booking":"none","bookingNote":"사전 예약 없이 당일 입장권을 사서 입장(공식 FAQ).","hours":null,"closed":null,"transit":"남산 케이블카 또는 버스(공식 교통안내 참고)","durationH":2,"seasonNote":null,"sources":[{"label":"N서울타워 이용요금(공식)","url":"https://www.nseoultower.co.kr/visit/use2.asp"},{"label":"교통안내(공식)","url":"https://www.nseoultower.co.kr/visit/traffic2.asp"}]},{"id":"gyeongbokgung","name":"경복궁","region":"서울","area":"종로","purposes":["전시·문화","힐링"],"summary":"조선의 대표 궁궐. 한복 착용자는 무료로 입장할 수 있다.","experience":"궁궐 관람, 한복 체험(한복 착용 시 무료입장), 야간관람(별도 기간)","costPerPerson":3000,"costNote":"일반 3,000원(내국인 만 25~64세). 한복 착용자·만 6세 이하·65세 이상 등 무료. 야간관람도 3,000원이며 인터파크 NOL 예매, 하반기 일정은 확인 안 됨.","priceSource":"official","booking":"none","bookingNote":"낮 관람은 예약 불필요. 야간관람만 사전 예매(매진 잦음).","hours":"11~2월 09:00~17:00(입장 16:00), 3~5·9~10월 ~18:00, 6~8월 ~18:30","closed":"매주 화요일","transit":null,"durationH":2.5,"seasonNote":"야간관람은 시즌 한정 — 방문 전 공식 일정 확인","sources":[{"label":"관람요금(궁능유적본부)","url":"https://royal.khs.go.kr/ROYAL/contents/R703000000.do"},{"label":"관람시간(궁능유적본부)","url":"https://royal.khs.go.kr/ROYAL/contents/R702000000.do"}]},{"id":"deoksugung","name":"덕수궁","region":"서울","area":"중구","purposes":["전시·문화","야경","힐링"],"summary":"시청 앞 궁궐. 야간 개방이 상시 운영된다.","experience":"궁궐 산책, 야간 관람, 석조전(사전예약제)","costPerPerson":1000,"costNote":"대인 1,000원(내국인 만 25~64세). 덕수궁 미술관은 별도 관람권.","priceSource":"official","booking":"none","bookingNote":"궁 관람은 예약 불필요. 석조전은 인터넷 사전예약제.","hours":"09:00~21:00(입장 20:00)","closed":"매주 월요일","transit":null,"durationH":1.5,"seasonNote":null,"sources":[{"label":"관람안내(궁능유적본부)","url":"https://royal.khs.go.kr/ROYAL/contents/R702000000.do"},{"label":"관람요금(궁능유적본부)","url":"https://royal.khs.go.kr/ROYAL/contents/R703000000.do"}]},{"id":"seoul-sky","name":"서울스카이(롯데월드타워)","region":"서울","area":"잠실","purposes":["야경","기념일"],"summary":"롯데월드타워 전망대.","experience":"전망대 관람, 스카이 브릿지 투어(별도 요금, 겨울 운영 중단 기간 있음)","costPerPerson":33000,"costNote":"공식 페이지 성인 33,000원/청소년 29,000원. 다른 롯데월드 예매 페이지는 31,000원으로 달라 구매 전 재확인. Fast Pass 62,000원.","priceSource":"official","booking":"recommended","bookingNote":"공식 안내: 매월 1일부터 관람일 예약 가능. 현장 구매도 가능(Fast Pass는 예약 없이 입장).","hours":null,"closed":null,"transit":null,"durationH":2,"seasonNote":null,"sources":[{"label":"서울스카이 티켓(공식)","url":"https://seoulsky.lotteworld.com/price/info/ticket"}]},{"id":"lotte-world","name":"롯데월드 어드벤처","region":"서울","area":"잠실","purposes":["액티비티","기념일"],"summary":"실내외 테마파크.","experience":"놀이기구, 퍼레이드. 프리미엄 매직패스는 앱 사전 예약(현장 판매 없음).","costPerPerson":67000,"costNote":"종일권 정가 성인 67,000원(2026-04 인상 반영, 블로그 정리). 온라인 예매·제휴 할인 시 3만원대까지 내려간다는 글이 있으나 조건은 수시로 바뀜. After 4권 39,000원.","priceSource":"secondary","booking":"recommended","bookingNote":"온라인 사전 예매가 현장 정가보다 저렴. 공식 앱/홈페이지에서 최종 가격 확인.","hours":null,"closed":null,"transit":null,"durationH":6,"seasonNote":null,"sources":[{"label":"롯데월드 자유이용권 가격 정리(블로그)","url":"https://glasswallet.com/calculate/theme-park-ticket-cost/lotte-world-price-guide"},{"label":"롯데월드 할인 정리(블로그)","url":"https://foxcg.com/lotte-world-discount-guide/"}]},{"id":"national-museum","name":"국립중앙박물관","region":"서울","area":"용산","purposes":["전시·문화","힐링"],"summary":"상설전시는 누구나 무료.","experience":"상설전시 관람, 정기해설(예약 없이 현장), 유료 특별전은 별도 관람권","costPerPerson":0,"costNote":"상설전시·어린이박물관·무료 특별전 무료. 유료 특별전은 별도.","priceSource":"official","booking":"none","bookingNote":"개인 관람은 예약 불필요.","hours":"월·화·목·금·일 09:30~17:30(입장 17:00), 수·토 09:30~21:00(입장 20:30). 방학 기간 변동.","closed":"1/1·설·추석, 3·6·9·12월 첫째 월요일(상설·특별전 휴실)","transit":null,"durationH":3,"seasonNote":"이번 12월 첫째 월요일(12/7)은 휴실","sources":[{"label":"관람 안내(공식)","url":"https://www.museum.go.kr/MUSEUM/contents/M0101000000.do"}]},{"id":"mmca-seoul","name":"국립현대미술관 서울","region":"서울","area":"종로","purposes":["전시·문화"],"summary":"현대미술 전시. 수·토 야간개장(18:00~21:00)은 무료.","experience":"기획전 관람","costPerPerson":null,"costNote":"전시마다 다름. 수·토 야간 무료, 매월 마지막 수요일 무료, 만 24세 이하·65세 이상·대학생 무료 대상. 통합권은 유료 전시 3개 이상일 때 10,000원.","priceSource":"official","booking":"none","bookingNote":"전시별 안내 확인.","hours":"월·화·목·금·일 10:00~18:00, 수·토 10:00~21:00","closed":"1/1·설·추석 + 2026 임시휴관일(6/2·9/8·12/1)","transit":null,"durationH":2,"seasonNote":null,"sources":[{"label":"국립현대미술관 서울 관람안내(공식)","url":"https://www.mmca.go.kr/visitingInfo/seoulInfo.do"}]},{"id":"seoul-botanic","name":"서울식물원","region":"서울","area":"강서","purposes":["힐링","전시·문화"],"summary":"온실과 주제정원이 있는 식물원. 겨울에도 온실 관람이 된다.","experience":"온실·주제원 관람, 해설사 투어(무료)","costPerPerson":5000,"costNote":"온실은 주제원 입장권(성인 5,000원, 공식 안내 PDF 기준)으로 관람. 최신 인상 여부는 확인 못 함.","priceSource":"official","booking":"none","bookingNote":"예약 불필요(해설 프로그램은 별도).","hours":"3~10월 09:30~18:00(입장 17:00), 11~2월 09:30~17:00(입장 16:00)","closed":"매주 월요일","transit":null,"durationH":2.5,"seasonNote":null,"sources":[{"label":"서울식물원 이용안내(공식 PDF)","url":"https://botanicpark.seoul.go.kr/front/img/%EC%95%88%EB%82%B4%EB%8F%84.pdf"},{"label":"서울식물원 새소식(공식)","url":"https://botanicpark.seoul.go.kr/eng/board/newsView.do?sn=15481"}]},{"id":"banpo-hangang","name":"반포한강공원·달빛무지개분수","region":"서울","area":"서초","purposes":["힐링","야경"],"summary":"잔디마당 피크닉, 자전거도로, 봄~가을 밤 달빛무지개분수.","experience":"피크닉, 자전거(대여점 반포나들목 앞), 분수 감상(회당 20분)","costPerPerson":0,"costNote":"공원·분수 무료. 자전거 대여료는 확인 못 함.","priceSource":"official","booking":"none","bookingNote":"현장 이용.","hours":"분수: 비수기 12:00·19:30·20:00·20:30·21:00, 성수기(6~9월) 21:30 추가","closed":null,"transit":null,"durationH":2,"seasonNote":"분수는 3/15~10월만 가동 — 지금(12월)은 안 함. 풍속 7m/s↑·탁도·강수 예보 시 중단","sources":[{"label":"달빛무지개분수 소개(한강공원 공식)","url":"https://hangang.seoul.go.kr/www/contents/856.do?mid=849"},{"label":"반포한강공원 소개(공식)","url":"https://hangang.seoul.go.kr/www/contents/663.do?mid=463"}]},{"id":"bukchon","name":"북촌한옥마을","region":"서울","area":"종로","purposes":["힐링","맛집·카페","전시·문화"],"summary":"한옥 골목 산책 코스.","experience":"한옥길 산책, 계동 골목, 북촌 공공라운지(월·화 휴관)","costPerPerson":0,"costNote":"산책 무료. 카페·식사 별도.","priceSource":"official","booking":"none","bookingNote":"예약 불필요.","hours":null,"closed":null,"transit":"3호선 안국역 3번 출구에서 도보 5~8분(자료마다 다름)","durationH":2.5,"seasonNote":null,"sources":[{"label":"북촌한옥마을(서울시 미디어허브)","url":"https://mediahub.seoul.go.kr/archives/2010309"},{"label":"북촌·서촌 나들이(서울시 미디어허브)","url":"https://mediahub.seoul.go.kr/archives/2010258"}]},{"id":"ikseon","name":"익선동 한옥골목","region":"서울","area":"종로","purposes":["맛집·카페","힐링"],"summary":"서민 한옥이 모여 있는 골목. 카페와 식당이 많다.","experience":"골목 산책, 카페·식당","costPerPerson":0,"costNote":"산책 무료. 카페·식사 별도.","priceSource":"official","booking":"none","bookingNote":"가게별 예약은 개별 확인.","hours":null,"closed":null,"transit":"3호선 종로3가역에서 맞은편 사잇길로 진입","durationH":2,"seasonNote":null,"sources":[{"label":"익선동 골목여행(서울시 미디어허브)","url":"https://mediahub.seoul.go.kr/archives/1050278"}]},{"id":"seongsu","name":"성수동·서울숲","region":"서울","area":"성동","purposes":["맛집·카페","힐링"],"summary":"연무장길 카페·팝업 거리와 서울숲.","experience":"카페 투어, 팝업스토어(기간 한정), 서울숲 산책","costPerPerson":0,"costNote":"거리·공원 무료. 카페·식사·팝업 입장은 별도.","priceSource":"secondary","booking":"none","bookingNote":"팝업은 기간이 짧고 예약제인 곳이 있어 방문 전 확인.","hours":null,"closed":null,"transit":"2호선 성수역 3번 출구가 연무장길 입구. 서울숲역·뚝섬역도 가까움.","durationH":4,"seasonNote":"팝업은 수시로 바뀜","sources":[{"label":"성수동 가이드(블로그)","url":"https://blog.namanecard.com/seongsu-dong-guide-2026-cafes-kpop-popups-ko/"}]},{"id":"suwon-hwaseong","name":"수원화성·화성행궁","region":"경기","area":"수원","purposes":["전시·문화","힐링"],"summary":"성곽은 무료, 화성행궁과 화성어차는 유료.","experience":"성곽길 산책, 화성행궁 관람, 화성어차(관광열차)","costPerPerson":2000,"costNote":"성곽 무료. 화성행궁 성인 2,000원, 화성어차 성인 6,000원(09:40~17:00, 눈·비 시 중단). 성곽 주차는 유료.","priceSource":"official","booking":"none","bookingNote":"예약 불필요.","hours":"행궁 3~10월 09:00~18:00, 11~2월 09:00~17:00","closed":null,"transit":null,"durationH":3.5,"seasonNote":"야간개장은 2026-05-01~11-01 금~일이었음 — 지금은 종료","sources":[{"label":"수원시 관광(공식)","url":"https://www.suwon.go.kr/web/visitsuwon/hs02/pages.do?seqNo=74"},{"label":"화성어차 안내(수원시)","url":"https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-02/sw-visitsuwon-02-04/sw-visitsuwon-02-04-01.jsp"}]},{"id":"petite-france","name":"쁘띠프랑스(가평)","region":"경기","area":"가평","purposes":["기념일","야경","힐링"],"summary":"프랑스 마을 테마 공원. 겨울엔 별빛축제를 연다.","experience":"마을 산책, 무료 공연, 별빛축제(겨울)","costPerPerson":12000,"costNote":"입장료 자료마다 다름(성인 10,000원 vs 12,000원). 이탈리아마을 통합권 성인 19,500원 자료도 있음. 무료 주차.","priceSource":"secondary","booking":"none","bookingNote":"현장 매표. 요금은 공식 홈페이지·전화로 재확인.","hours":"09:00~18:00(계절·날씨에 따라 변동). 별빛축제 기간 입장 마감 17:30·퇴장 19:00","closed":"연중무휴","transit":"서울에서 차로 약 1시간. 대중교통은 청평역에서 시티투어 버스(운행 변동 가능).","durationH":3,"seasonNote":"별빛축제는 2025-12-01~2026-02-28 일정만 확인됨. 올해 일정은 공식 확인","sources":[{"label":"쁘띠프랑스 이용안내(공식)","url":"http://www.pfcamp.com/page/page6"},{"label":"요금 참고(기사)","url":"https://www.wikitree.co.kr/articles/1125453"}]},{"id":"morning-calm","name":"아침고요수목원(가평)","region":"경기","area":"가평","purposes":["힐링","야경","기념일"],"summary":"겨울 오색별빛정원전으로 알려진 수목원.","experience":"정원 산책, 오색별빛정원전(12월 초~3월 중순)","costPerPerson":11000,"costNote":"공식 영문 안내 성인 11,000원/청소년 8,500원. 현재 요금·별빛정원전 야간 요금은 확인 못 함. 반려동물 불가, 당일 재입장 불가.","priceSource":"official","booking":"none","bookingNote":"현장 매표소 구매 가능. 문의 1544-6703.","hours":"평소 08:30~19:00(입장 마감 1시간 전), 별빛정원전 10:00~21:00(토 23:00까지)","closed":"연중무휴","transit":null,"durationH":3,"seasonNote":"별빛정원전은 매년 12월 초 시작 — 올해 일정은 공식 확인","sources":[{"label":"아침고요수목원 이용안내(공식 영문)","url":"https://www.morningcalm.co.kr/eng/use/use01.php"},{"label":"오색별빛정원전 일정(공식, 2025)","url":"https://www.morningcalm.co.kr/use/use02_view.php?idx=129"}]},{"id":"everland","name":"에버랜드","region":"경기","area":"용인","purposes":["액티비티","기념일"],"summary":"대형 테마파크.","experience":"놀이기구, 스마트 줄서기(앱)","costPerPerson":null,"costNote":"가격 미확인. 시즌 등급(A~D)별로 다르고, 2026-10-06 종일권 3,000원 인상 보도가 있음. 지금 요금은 공식 앱에서 확인.","priceSource":"unverified","booking":"recommended","bookingNote":"공식 앱·스마트예약에서 사전 구매 권장.","hours":null,"closed":null,"transit":"서울에서 가는 법·주차요금은 검색에서 확인 못 함 — 공식 '오시는 길' 확인","durationH":6,"seasonNote":null,"sources":[{"label":"에버랜드 종일권 인상(기사)","url":"https://ceoscoredaily.com/page/view/2026092209055731481"}]},{"id":"wolmi-sea-train","name":"월미바다열차","region":"인천","area":"월미도","purposes":["액티비티","야경"],"summary":"월미도 해안을 도는 소형 궤도열차.","experience":"열차 탑승(바다·항구 조망), 월미도 산책","costPerPerson":8000,"costNote":"성인 8,000원/청소년·65세 이상 6,000원/어린이 5,000원(인천시 안내). 재승차 규칙은 자료마다 다름.","priceSource":"official","booking":"recommended","bookingNote":"인터넷 예매 가능(최초 탑승은 월미바다역). 예매 사이트 주소는 오래된 자료라 인천시 안내 페이지에서 확인.","hours":"4~10월 평일 10:00~18:00·주말 10:00~21:00(한국관광공사는 19:00), 11~3월 10:00~18:00","closed":"월요일","transit":"월미바다역은 인천역 옆","durationH":2,"seasonNote":null,"sources":[{"label":"월미바다열차(인천시)","url":"https://www.incheon.go.kr/moo/MOO030301/2071913"},{"label":"월미바다열차(한국관광공사)","url":"https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=c86e0e36-cfac-4f36-a39e-195ab7ff13d0"}]},{"id":"songdo-central-park","name":"송도 센트럴파크 수상택시","region":"인천","area":"송도","purposes":["야경","힐링","액티비티"],"summary":"해수 공원을 도는 수상택시. 송도 풍경과 야경을 가볍게 즐긴다.","experience":"수상택시(약 20분), 공원 산책","costPerPerson":4000,"costNote":"성인 4,000원/어린이 2,000원. 평일 매시 정각 출발, 서쪽 선착장(웨스트보트하우스). 주말 시간표는 확인 못 함.","priceSource":"official","booking":"none","bookingNote":"선착장 현장 이용. 운항 시간은 방문 전 확인.","hours":null,"closed":null,"transit":null,"durationH":2,"seasonNote":null,"sources":[{"label":"송도센트럴공원 수상택시선착장(한국관광공사)","url":"https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=f3613c6e-a67c-4842-98a4-40d763dfa5e0"},{"label":"인천시 관광지 안내","url":"https://www.incheon.go.kr/en/EN030115/view?curPage=5&contentid=2629535"}]},{"id":"incheon-gaehangjang","name":"인천 개항장·차이나타운","region":"인천","area":"중구","purposes":["맛집·카페","전시·문화"],"summary":"개항장거리, 차이나타운, 근대 건축을 걷는 코스.","experience":"개항장 산책, 대불호텔 전시관·인천개항박물관(계단 오른편), 차이나타운 식사","costPerPerson":0,"costNote":"개항장 일대 무료. 식사·전시관 별도 가능.","priceSource":"official","booking":"none","bookingNote":"예약 불필요.","hours":null,"closed":null,"transit":"인천역에서 도보권(블로그 코스 기준 인천역 출발·복귀)","durationH":3,"seasonNote":null,"sources":[{"label":"인천시 관광지 안내","url":"https://www.incheon.go.kr/en/EN030115/view?curPage=5&contentid=2629535"},{"label":"당일치기 코스(블로그)","url":"https://www.trvlogue.com/ko/incheon-day-trip-itinerary"}]}]}</script>
+<script>
+const PLACES = JSON.parse(document.getElementById('places').textContent).places;
+const PURPOSES = ['힐링','맛집·카페','액티비티','전시·문화','기념일','야경'];
+const REGIONS = ['서울','경기','인천'];
+const NIGHTS = [[0,'당일'],[1,'1박 2일'],[2,'2박 3일'],[3,'3박 4일']];
+const BOOK = {required:['예약 필수','warn'],recommended:['예약 권장','warn'],none:['예약 불필요','ok'],unknown:['예약 확인 필요','warn']};
+const PSRC = {official:['공식 출처','ok'],secondary:['재확인 필요','warn'],unverified:['가격 미확인','warn']};
+const KEY = 'date-planner-plans';
+const S = {purposes:new Set(),region:'',nights:0,days:[[]],planId:null,title:'',date:'',memo:''};
+let saved = [], confirmDel = null, shareUrl = '';
+
+function h(tag,props,...kids){const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(props||{})){
+    if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v);}
+  for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}
+  return e;}
+const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const byId=id=>PLACES.find(p=>p.id===id);
+const costText=p=>p.costPerPerson==null?'가격 미확인':p.costPerPerson===0?'무료':won(p.costPerPerson)+' / 1인';
+const nightLabel=n=>(NIGHTS.find(x=>x[0]===n)||[0,'당일'])[1];
+const store={
+  read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}},
+  write(v){try{localStorage.setItem(KEY,JSON.stringify(v));return true;}catch(e){return false;}}};
+
+function regionMatches(p){const r=S.region.trim();return !r||p.region.includes(r)||r.includes(p.region)||p.area.includes(r)||r.includes(p.area)||p.name.includes(r);}
+function recommended(){
+  return PLACES.filter(regionMatches).map(p=>({p,s:p.purposes.filter(x=>S.purposes.has(x)).length}))
+    .filter(x=>!S.purposes.size||x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.p);}
+
+/* ---------- filters ---------- */
+function chipRow(el,items,isOn,onClick){el.replaceChildren(...items.map(([v,l])=>h('button',{class:'chip',type:'button','aria-pressed':String(isOn(v)),onclick:()=>onClick(v)},l)));}
+function renderFilters(){
+  chipRow(document.getElementById('purposes'),PURPOSES.map(x=>[x,x]),v=>S.purposes.has(v),v=>{S.purposes.has(v)?S.purposes.delete(v):S.purposes.add(v);renderFilters();renderResults();});
+  chipRow(document.getElementById('regions'),REGIONS.map(x=>[x,x]),v=>S.region===v,v=>{S.region=S.region===v?'':v;document.getElementById('region').value=S.region;renderFilters();renderResults();});
+  chipRow(document.getElementById('nights'),NIGHTS,v=>S.nights===v,v=>{setNights(v);renderFilters();renderPlan();});
+}
+document.getElementById('region').addEventListener('input',e=>{S.region=e.target.value;renderResults();
+  for(const b of document.querySelectorAll('#regions .chip'))b.setAttribute('aria-pressed',b.textContent===S.region);});
+function setNights(n){S.nights=n;const len=n+1;
+  while(S.days.length<len)S.days.push([]);
+  while(S.days.length>len){const x=S.days.pop();S.days[len-1].push(...x);}}
+
+/* ---------- place card ---------- */
+function badge(pair){return h('span',{class:'badge '+pair[1]},pair[0]);}
+function detailRows(p){
+  const rows=[];const add=(k,v)=>{if(v)rows.push(h('dt',null,k),h('dd',null,v));};
+  add('체험',p.experience);add('비용',p.costNote);
+  add('예약',p.bookingNote);add('운영시간',p.hours);add('휴관일',p.closed);add('가는 법',p.transit);
+  add('시즌 참고',p.seasonNote);
+  rows.push(h('dt',null,'길찾기'),h('dd',null,h('a',{href:'https://map.kakao.com/link/search/'+encodeURIComponent(p.name),target:'_blank',rel:'noopener'},'카카오맵에서 보기')));
+  const src=(p.sources||[]).filter(s=>safeUrl(s.url));
+  if(src.length)rows.push(h('dt',null,'출처'),h('dd',null,src.map((s,i)=>[i?h('br'):null,h('a',{href:s.url,target:'_blank',rel:'noopener'},String(s.label||'링크'))])));
+  if(p.checkedAt)rows.push(h('dt',null,'확인일'),h('dd',null,p.checkedAt));
+  return h('dl',null,rows);}
+function placeCard(p,actions){
+  return h('article',{class:'card'},
+    h('h3',null,p.name),
+    h('div',{class:'meta'},[p.region,p.area].filter(Boolean).join(' · ')+(p.durationH?' · 약 '+p.durationH+'시간':'')),
+    p.summary&&h('p',null,p.summary),
+    h('div',{class:'badges'},badge(BOOK[p.booking]||BOOK.unknown),badge(PSRC[p.priceSource]||PSRC.unverified),(p.purposes||[]).map(x=>h('span',{class:'badge'},x))),
+    h('div',{class:'cost'},costText(p)),
+    h('details',null,h('summary',null,'자세히'),detailRows(p)),
+    actions);}
+
+/* ---------- results ---------- */
+function renderResults(){
+  const el=document.getElementById('results');const list=recommended();const picked=new Set(S.days.flat());
+  if(list.length){el.replaceChildren(h('div',{class:'grid'},list.map(p=>placeCard(p,addBtn(p,picked)))));return;}
+  const r=S.region.trim();
+  el.replaceChildren(h('p',{class:'empty'},
+    r&&!PLACES.some(regionMatches)?'“'+r+'”은(는) 아직 조사하지 않은 지역입니다. 지금은 서울·경기·인천 19곳만 있어요.'
+    :S.purposes.size||r?'이 조건에 맞는 장소가 아직 없습니다. 목적을 줄이거나 바꿔 보세요.'
+    :'목적이나 지역을 고르면 추천이 나옵니다.'));}
+function addBtn(p,picked){const on=picked.has(p.id);
+  return h('div',{class:'row'},h('button',{class:'btn sm '+(on?'':'primary'),type:'button',disabled:on,onclick:()=>addPlace(p)},on?'담았음':'일정에 담기'));}
+function addPlace(p){const lens=S.days.map(a=>a.length);S.days[lens.indexOf(Math.min(...lens))].push(p.id);shareUrl='';renderResults();renderPlan();}
+
+/* ---------- plan ---------- */
+function touch(){shareUrl='';renderPlan();}
+function move(d,i,dir){const a=S.days[d];const j=i+dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];touch();}
+function setDay(d,i,nd){const [id]=S.days[d].splice(i,1);S.days[nd].push(id);touch();}
+function removeAt(d,i){S.days[d].splice(i,1);shareUrl='';renderPlan();renderResults();}
+function renderPlan(){
+  const el=document.getElementById('plan');const total=S.days.flat();const nodes=[];
+  if(!total.length){nodes.push(h('p',{class:'empty'},'추천 장소에서 “일정에 담기”를 누르면 여기에 쌓입니다.'));}
+  S.days.forEach((ids,d)=>{
+    nodes.push(h('div',{class:'day'},h('h3',null,S.days.length>1?(d+1)+'일차':'당일'),
+      ids.length?ids.map((id,i)=>{const p=byId(id)||{name:'(없는 장소)',costPerPerson:null,booking:'unknown'};
+        return h('div',{class:'item'},
+          h('div',null,h('strong',null,p.name),h('div',{class:'meta'},costText(p)+' · '+(BOOK[p.booking]||BOOK.unknown)[0])),
+          h('div',{class:'row'},
+            h('button',{class:'btn sm',type:'button','aria-label':'위로',onclick:()=>move(d,i,-1)},'↑'),
+            h('button',{class:'btn sm',type:'button','aria-label':'아래로',onclick:()=>move(d,i,1)},'↓'),
+            S.days.length>1&&h('select',{'aria-label':'날짜 옮기기',onchange:e=>setDay(d,i,+e.target.value),style:'width:auto;min-height:34px'},S.days.map((_,k)=>h('option',{value:k,selected:k===d},(k+1)+'일차'))),
+            h('button',{class:'btn sm',type:'button',onclick:()=>removeAt(d,i)},'빼기')));})
+      :h('p',{class:'empty'},'아직 비어 있습니다.')));});
+  const known=total.map(byId).filter(Boolean);const sum=known.reduce((s,p)=>s+(p.costPerPerson||0),0);const unk=known.filter(p=>p.costPerPerson==null).length;
+  if(total.length)nodes.push(h('p',{class:'total'},'입장·이용료 합계 2인 '+won(sum*2)+(unk?' (가격 미확인 '+unk+'곳 제외)':''),h('span',{class:'meta',style:'font-weight:400;display:block'},'식비, 교통비, 카페는 포함하지 않았습니다.')));
+  nodes.push(h('div',null,h('label',{for:'title'},'일정 이름'),h('input',{type:'text',id:'title',value:S.title,placeholder:'예: 12월 첫 주말 성수·서울숲',maxlength:60,oninput:e=>{S.title=e.target.value;shareUrl='';}})));
+  nodes.push(h('div',null,h('label',{for:'date'},'날짜'),h('input',{type:'date',id:'date',value:S.date,onchange:e=>{S.date=e.target.value;shareUrl='';}})));
+  nodes.push(h('div',null,h('label',{for:'memo'},'메모'),h('textarea',{id:'memo',maxlength:500,oninput:e=>{S.memo=e.target.value;shareUrl='';}},S.memo)));
+  nodes.push(h('div',{class:'row'},
+    h('button',{class:'btn primary',type:'button',disabled:!total.length,onclick:savePlan},S.planId?'수정 저장':'저장'),
+    h('button',{class:'btn',type:'button',disabled:!total.length,onclick:makeShare},'공유 링크 복사'),
+    S.planId&&h('button',{class:'btn',type:'button',onclick:newPlan},'새 일정으로'),
+    h('span',{class:'meta',id:'msg',role:'status'})));
+  nodes.push(h('div',{id:'sharebox',hidden:!shareUrl},h('label',{for:'shareurl'},'공유 링크 (눌러서 전체 선택)'),
+    h('input',{type:'text',id:'shareurl',readonly:true,value:shareUrl,onfocus:e=>e.target.select()})));
+  el.replaceChildren(...nodes);}
+function msg(t){const m=document.getElementById('msg');if(m)m.textContent=t;}
+function newPlan(){Object.assign(S,{planId:null,title:'',date:'',memo:'',days:[...Array(S.nights+1)].map(()=>[])});shareUrl='';renderPlan();renderResults();}
+
+/* ---------- save / share ---------- */
+function snapshot(){return {title:(S.title.trim()||((S.region.trim()||'데이트')+' '+nightLabel(S.nights))).slice(0,60),date:S.date||null,memo:S.memo.slice(0,500),
+  nights:S.nights,region:S.region.trim().slice(0,30),purposes:[...S.purposes],days:S.days};}
+function savePlan(){
+  const body={...snapshot(),updatedAt:Date.now()};
+  const id=S.planId||('p'+Date.now().toString(36));
+  const list=store.read().filter(x=>x.id!==id);list.unshift({id,...body});
+  if(!store.write(list.slice(0,50))){msg('이 브라우저에서는 저장할 수 없습니다. 공유 링크로 보관하세요.');return;}
+  S.planId=id;S.title=body.title;saved=store.read();renderPlan();renderSaved();msg('저장했습니다.');}
+const b64=s=>{const b=new TextEncoder().encode(s);let t='';b.forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const t=atob(s);return new TextDecoder().decode(Uint8Array.from(t,c=>c.charCodeAt(0)));};
+async function makeShare(){
+  const x=snapshot();
+  shareUrl=location.href.split('#')[0]+'#p='+b64(JSON.stringify({t:x.title,d:x.date,m:x.memo,n:x.nights,r:x.region,u:x.purposes,y:x.days}));
+  renderPlan();
+  try{await navigator.clipboard.writeText(shareUrl);msg('링크를 복사했습니다.');}catch(e){msg('아래 링크를 길게 눌러 복사하세요.');}}
+function applyPlan(o,id){
+  const days=Array.isArray(o.days)?o.days.map(a=>Array.isArray(a)?a.filter(v=>typeof v==='string'&&byId(v)):[]):[[]];
+  const n=Math.max(0,Math.min(3,Number.isInteger(o.nights)?o.nights:days.length-1));
+  Object.assign(S,{planId:id||null,title:String(o.title||'').slice(0,60),date:/^\d{4}-\d{2}-\d{2}$/.test(o.date||'')?o.date:'',memo:String(o.memo||'').slice(0,500),
+    region:String(o.region||'').slice(0,30),purposes:new Set((Array.isArray(o.purposes)?o.purposes:[]).filter(v=>PURPOSES.includes(v))),days:days.length?days:[[]]});
+  setNights(n);document.getElementById('region').value=S.region;shareUrl='';
+  renderFilters();renderResults();renderPlan();}
+function loadFromHash(){
+  const m=location.hash.match(/^#p=([\w-]+)$/);if(!m)return;
+  try{const o=JSON.parse(unb64(m[1]));applyPlan({title:o.t,date:o.d,memo:o.m,nights:o.n,region:o.r,purposes:o.u,days:o.y},null);document.getElementById('shared').hidden=false;}catch(e){}}
+function delPlan(x){
+  if(confirmDel!==x.id){confirmDel=x.id;renderSaved();return;}
+  confirmDel=null;store.write(store.read().filter(v=>v.id!==x.id));saved=store.read();
+  if(S.planId===x.id){S.planId=null;renderPlan();}renderSaved();}
+function renderSaved(){
+  const el=document.getElementById('saved');
+  if(!saved.length){el.replaceChildren(h('p',{class:'empty'},'아직 저장한 일정이 없습니다. 일정을 만들고 저장하면 여기에 모입니다.'));return;}
+  el.replaceChildren(...saved.map(x=>{const n=(x.days||[]).flat().length;
+    return h('div',{class:'saved'},
+      h('div',{style:'min-width:0'},h('strong',{style:'overflow-wrap:anywhere'},x.title||'(이름 없음)'),
+        h('div',{class:'meta'},[x.date,nightLabel(+x.nights||0),n+'곳'].filter(Boolean).join(' · '))),
+      h('div',{class:'row'},h('button',{class:'btn sm',type:'button',onclick:()=>{applyPlan(x,x.id);document.getElementById('h-plan').scrollIntoView({behavior:'smooth'});}},'열기'),
+        h('button',{class:'btn sm',type:'button',onclick:()=>delPlan(x)},confirmDel===x.id?'한 번 더 누르면 삭제':'삭제')));}));}
+
+/* ---------- boot ---------- */
+saved=store.read();
+renderFilters();renderResults();renderPlan();renderSaved();loadFromHash();
+</script>
+</body>
+</html>
