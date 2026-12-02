@@ -153,7 +153,7 @@ const store={
   read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}},
   write(v){try{localStorage.setItem(KEY,JSON.stringify(v));return true;}catch(e){return false;}}};
 
-function regionMatches(p){const r=S.region.trim();return !r||p.region.includes(r)||r.includes(p.region)||p.area.includes(r)||r.includes(p.area)||p.name.includes(r);}
+function regionMatches(p){const r=S.region.trim();return !r||p.region.includes(r)||r.includes(p.region)||(p.area&&(p.area.includes(r)||r.includes(p.area)))||p.name.includes(r);}
 function recommended(){
   return PLACES.filter(p=>status(p)!=='expired').filter(regionMatches).map(p=>({p,s:p.purposes.filter(x=>S.purposes.has(x)).length}))
     .filter(x=>!S.purposes.size||x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.p);}
@@ -239,7 +239,9 @@ function placeCard(p,actions){
 /* ---------- results ---------- */
 function renderResults(){
   const el=document.getElementById('results');const list=recommended();const picked=new Set(S.days.flat());
-  if(list.length){el.replaceChildren(h('div',{class:'grid'},list.map(p=>placeCard(p,addBtn(p,picked)))));return;}
+  const sig=[...S.purposes].join()+'|'+S.region; if(S.sig!==sig){S.sig=sig;S.limit=24;}
+  if(list.length){el.replaceChildren(h('div',{class:'grid'},list.slice(0,S.limit).map(p=>placeCard(p,addBtn(p,picked)))),
+    list.length>S.limit?h('div',{class:'row',style:'justify-content:center;margin-top:12px'},h('button',{class:'btn',type:'button',onclick:()=>{S.limit+=24;renderResults();}},'더 보기 ('+Math.min(S.limit,list.length)+' / '+list.length+')')):null);return;}
   const r=S.region.trim();
   el.replaceChildren(h('p',{class:'empty'},
     r&&!PLACES.some(regionMatches)?'“'+r+'”은(는) 아직 조사하지 않은 지역입니다. 지금은 서울·경기·인천 '+PLACES.length+'곳만 있어요.'
